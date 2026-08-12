@@ -1,0 +1,38 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Serve static assets (CSS, JS, Images) directly from public folder
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -d
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # 2. Handle Laravel routes (Pages, Checkout, etc.) via public/index.php
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/index.php [L]
+</IfModule>
+
+# cPanel PHP Directives
+<IfModule php8_module>
+   php_flag display_errors Off
+   php_value max_execution_time 3000
+   php_value max_input_time 3000
+   php_value max_input_vars 1000
+   php_value memory_limit 1024M
+   php_value post_max_size 100M
+   php_value upload_max_filesize 100M
+</IfModule>
+<IfModule lsapi_module>
+   php_flag display_errors Off
+   php_value max_execution_time 3000
+   php_value max_input_time 3000
+   php_value max_input_vars 1000
+   php_value memory_limit 1024M
+   php_value post_max_size 100M
+   php_value upload_max_filesize 100M
+</IfModule>
+
+# Set Default PHP Version
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82___lsphp .php .php8 .phtml
+</IfModule>
